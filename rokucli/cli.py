@@ -143,12 +143,16 @@ class RokuCLI():
             cmd_func_map['V'] = self.roku.volume_up
             cmd_func_map['v'] = self.roku.volume_down
             cmd_func_map['M'] = self.roku.volume_mute
+            cmd_func_map['O'] = self.roku.poweron # Add poweron
+            cmd_func_map['P'] = self.roku.poweroff # Add poweroff
 
         # Main interactive loop
         with self.term.cbreak():
             val = ''
-            while val.lower() != 'q':
+            while True:
                 val = self.term.inkey()
+                if val and val.lower() == 'q':
+                    break
                 if not val:
                     continue
                 if val.is_sequence:
